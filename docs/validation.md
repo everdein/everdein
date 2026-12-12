@@ -13,6 +13,8 @@ asset/destination pairs, current role, and historical employer attribution.
 approved brand usage. Change it only when its owning public decision changes.
 Current role, employer, and historical attribution are checked separately;
 the checker does not approve new career claims or rewrite profile copy.
+It flags the previous internal project count and checks that AI-assisted
+document review carries an ongoing status in the same paragraph.
 
 Profile validation runs on pull requests, pushes to `main`, and manual dispatch
 through `.github/workflows/profile.yml`. It is a read-only validation job, not

@@ -88,7 +88,12 @@ export async function checkProfile({ root = defaultRoot, markdown, policy } = {}
   const impact = section(markdown, "Professional Impact");
   const beforeBullets = impact.split(/^\s*-/m, 1)[0];
   if (!beforeBullets.includes(policy.historicalImpactEmployer)) findings.push("Historical impact needs employer attribution before its outcomes");
-  if (/1,200\+/.test(current) && !/ongoing|in progress|intended/i.test(current)) findings.push("Current project scope must retain its ongoing/intended qualifier");
+  for (const paragraph of current.split(/\r?\n\s*\r?\n/)) {
+    if (/\b1,?200\+/.test(paragraph)) findings.push("Remove internal project counts from the current role");
+    if (/AI-assisted\s+(document|PDF)\s+review/i.test(paragraph) && !/\b(ongoing|in progress)\b/i.test(paragraph)) {
+      findings.push("Document review must retain its ongoing status in the same paragraph");
+    }
+  }
   return { passed: findings.length === 0, checkedImages: checked.size, findings };
 }
 
