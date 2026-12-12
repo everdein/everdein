@@ -74,3 +74,13 @@ test("current title and historical attribution remain separate", async (t) => {
   assert.match(findings, /headline/);
   assert.match(findings, /Historical impact/);
 });
+
+test("current review work needs local status and excludes internal counts", async (t) => {
+  const root = await fixture(t);
+  const markdown = copy.replace("## Professional Impact",
+    "Other work is ongoing.\n\nAI-assisted document review for 1,200+ projects.\n\n## Professional Impact")
+    + "\n[![Live](assets/live.png)](https://example.com/live/)";
+  const findings = (await checkProfile({ root, markdown, policy })).findings.join("\n");
+  assert.match(findings, /ongoing status/);
+  assert.match(findings, /internal project counts/);
+});
